@@ -8,7 +8,7 @@ RUN for APP in frontend proxy; do \
 		cd "/src/${APP}" && CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" GOARM="${TARGETVARIANT#v}" go build -ldflags "-w -s" -o "/${APP}" || exit 1; \
 	done
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache bird curl supervisor traceroute tzdata && mkdir -p /etc/bird && mv /etc/bird.conf /etc/bird/sample.conf
 
